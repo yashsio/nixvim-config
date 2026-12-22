@@ -16,6 +16,13 @@
       url = "github:JHolba/poly-direnv.nvim";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Markdown preview plugin.
+    # https://github.com/yashsio/mdpreview.nvim
+    mdpreview = {
+      url = "github:yashsio/mdpreview.nvim";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -117,9 +124,10 @@
               version = "0.1.0";
               src = inputs.poly-direnv;
             };
+            mdpreview-nvim = inputs.mdpreview.packages.${prev.stdenv.hostPlatform.system}.default;
           };
         };
-
+ 
         nixvimModules = {
           default =
             { ... }:

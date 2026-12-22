@@ -4,6 +4,7 @@
     ./ansible.nix
     ../plugins/treesitter.nix
     ../plugins/lint.nix
+    ../plugins/mdpreview.nix
   ];
 
   plugins = {
